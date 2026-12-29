@@ -4,6 +4,10 @@ History derived from the git log (newest first). Future entries should be append
 
 ## Unreleased
 
+## v1.2.1 — 2026-12-29
+
+- Fixed: `/done-means-proven/` with a trailing slash returned 404 instead of redirecting to `/idris/`.
+
 ## v1.2.0 — 2026-12-29
 
 - The IDRIS showcase is published at `/idris/` and replaces the "Done Means Proven" page and card image. `/done-means-proven` redirects to it.

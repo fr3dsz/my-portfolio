@@ -3,6 +3,7 @@
   "framework": "vite",
   "redirects": [
     { "source": "/done-means-proven", "destination": "/idris/", "permanent": true },
+    { "source": "/done-means-proven/", "destination": "/idris/", "permanent": true },
     { "source": "/done-means-proven/:path*", "destination": "/idris/", "permanent": true }
   ],
   "rewrites": [
