@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Every check, agent and command in Idris, the settings, and answers to common questions.">
+<link rel="canonical" href="https://fr3dsz-portfolio.vercel.app/idris/showcase/docs.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fr3dsz-portfolio.vercel.app/idris/showcase/docs.html">
+<meta property="og:title" content="Docs | Idris">
+<meta property="og:description" content="Every check, agent and command in Idris, the settings, and answers to common questions.">
+<title>Docs | Idris</title>
+<link rel="stylesheet" href="/idris/showcase/showcase.css"><link rel="icon" type="image/svg+xml" href="/idris/showcase/logo.svg">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/idris/">
+      <img class="logo" src="/idris/showcase/logo.svg" width="36" height="44" alt="Idris logo: a cut violet gem">
+      <span class="brand-rule" aria-hidden="true"></span>
+      <span><span class="brand-title">Idris</span><span class="brand-sub">A delivery flow for Claude Code</span></span>
+    </a>
+    <nav class="nav" aria-label="Showcase pages">
+      <a href="/idris/">Home</a>
+      <a href="/idris/showcase/how-it-works.html">How it works</a>
+      <a href="/idris/showcase/docs.html" aria-current="page">Docs</a>
+      <a href="/idris/showcase/history.html">History</a>
+      <a href="/idris/showcase/team.html">Agents &amp; skills</a>
+    </nav>
+    <a class="back" href="/"><svg class="ico-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Luis Conda<span class="sr">, back to portfolio</span></a>
+  </div>
+</header>
+
+<main id="content">
+  <div class="wrap">
+    <section class="hero page-hero" aria-labelledby="h-docs">
+      <p class="eyebrow">Docs</p>
+      <h1 id="h-docs">Every check, agent and command</h1>
+      <p class="lede">A glossary to keep open while a job runs.</p>
+      <nav class="toc" aria-label="On this page"><a href="#checks">Checks</a><a href="#agents">Agents</a><a href="#commands">Commands</a><a href="#settings">Settings</a><a href="#faq">FAQ</a></nav>
+    </section>
+
+    <section class="section" id="checks" aria-labelledby="h-checks">
+      <div class="sec-head"><p class="eyebrow">Glossary</p><h2 id="h-checks">Checks</h2><p>A check gives a verdict the gate reads. The names match <code>skills/idris/tiers.py</code>.</p></div>
+      <div class="gloss">
+        <article class="card term"><div class="term-h"><h3>test</h3><span class="pill">every job</span></div><p>Runs the project's verify commands (tests, build, lint) on the commit and reports pass or fail with the failures.</p><dl><dt>Who</dt><dd><code>test-runner</code>, or <code>jobctl verify</code> without an agent</dd><dt>After a fix</dt><dd>Always runs again</dd></dl></article>
+        <article class="card term"><div class="term-h"><h3>security</h3><span class="pill">sensitive prototypes included</span></div><p>A light, read-only pass over the job's diff: auth, input, personal or payment data, uploads, webhooks, external calls and LLM features.</p><dl><dt>Who</dt><dd><code>security-reviewer</code></dd><dt>After a fix</dt><dd>Always runs again</dd></dl></article>
+        <article class="card term"><div class="term-h"><h3>validate</h3><span class="pill">normal size or sensitive</span></div><p>Fresh-context comparison of the story and spec with what was built. Reports what is missing, insecure, quietly skipped or mismatched; blocks only on evidence.</p><dl><dt>Who</dt><dd><code>validator</code></dd><dt>After a fix</dt><dd>A PASS can carry over, by the kind of files changed</dd></dl></article>
+        <article class="card term"><div class="term-h"><h3>e2e</h3><span class="pill">all tiers but tiny</span></div><p>Proves the story from the user's side: flow tests, a real browser, or a device through Maestro.</p><dl><dt>Who</dt><dd><code>e2e-verifier</code></dd><dt>Waive</dt><dd><code>jobctl waive-e2e</code>, with a reason</dd></dl></article>
+        <article class="card term"><div class="term-h"><h3>ux</h3><span class="pill">UI jobs</span></div><p>Screens at 390, 768, 1024 and 1440 px, compared with the baseline and <code>DESIGN.md</code>. Needs <code>ux_review</code> auto and a profile that is not mobile.</p><dl><dt>Who</dt><dd><code>ui-reviewer</code></dd><dt>Waive</dt><dd><code>jobctl waive-ux</code>, with a reason</dd></dl></article>
+        <article class="card term"><div class="term-h"><h3>security-audit</h3><span class="pill">work mode, release</span></div><p>A deep attack pass. It names the trust boundary of each candidate, tries to disprove it, and reports only what survives.</p><dl><dt>Who</dt><dd><code>security-auditor</code></dd><dt>When</dt><dd>Sensitive jobs in work mode; once per release</dd></dl></article>
+        <article class="card term"><div class="term-h"><h3>secret scan</h3><span class="pill">every job</span></div><p>Scans the lines added by every commit of the job, in every file, for key literals. Fails closed when it cannot scan.</p><dl><dt>Who</dt><dd>The merge gate</dd><dt>Stages</dt><dd>All of them, prototype included</dd></dl></article>
+        <article class="card term"><div class="term-h"><h3>merge gate</h3><span class="pill">every job</span></div><p>Needs each required verdict PASS on HEAD, reruns the verify commands, and checks the files against the spec's paths and your approval.</p><dl><dt>Who</dt><dd><code>jobctl gate</code></dd><dt>Ends in</dt><dd>A merge, a PR, or a draft in work mode</dd></dl></article>
+      </div>
+    </section>
+
+    <section class="section" id="agents" aria-labelledby="h-agents">
+      <div class="sec-head"><p class="eyebrow">Glossary</p><h2 id="h-agents">Agents</h2><p>One per file in <code>agents/</code>, plus the Lead.</p></div>
+      <div class="agents">
+        <div class="agent"><code>Lead</code><p>Your main Claude session running the <code>idris</code> skill. Plans with you, starts each agent, records verdicts and runs the gate.</p><span class="when">Every job</span></div>
+        <div class="agent"><code>researcher</code><p>Read-only code mapper: patterns, reusable code, similar features and risks.</p><span class="when">Before the plan</span></div>
+        <div class="agent"><code>planner</code><p>Writes the story and the blueprint, or a short spec for small jobs. Writes only <code>spec.md</code>.</p><span class="when">Plan</span></div>
+        <div class="agent"><code>designer</code><p>Looks at real screenshots and decides one look for every visible change in <code>DESIGN.md</code>. No mockups. Never changes code.</p><span class="when">UI jobs</span></div>
+        <div class="agent"><code>frontend-engineer</code><p>Builds the frontend part, tests first, in its own worktree. Never touches backend paths.</p><span class="when">Build</span></div>
+        <div class="agent"><code>backend-engineer</code><p>Builds the backend part, tests first, in its own worktree. Never touches frontend paths.</p><span class="when">Build</span></div>
+        <div class="agent"><code>ai-engineer</code><p>Builds the pipeline or experiment part on AI and model projects.</p><span class="when">Build, ai profile</span></div>
+        <div class="agent"><code>test-runner</code><p>Runs tests, builds, linters or type checks and returns a short pass or fail summary.</p><span class="when">Tests</span></div>
+        <div class="agent"><code>security-reviewer</code><p>Light, read-only security check of the diff, with evidence.</p><span class="when">Reviews</span></div>
+        <div class="agent"><code>validator</code><p>Fresh-context check of the story and spec against everything built.</p><span class="when">Reviews</span></div>
+        <div class="agent"><code>e2e-verifier</code><p>Writes and runs end-to-end tests in a browser or on a device.</p><span class="when">Reviews</span></div>
+        <div class="agent"><code>ui-reviewer</code><p>Screenshots the screens at planning, then judges the finished screens against them.</p><span class="when">Plan and reviews</span></div>
+        <div class="agent"><code>security-auditor</code><p>Deep attack pass that reports only what survives.</p><span class="when">Work mode, release</span></div>
+        <div class="agent"><code>explore</code><p>Fast read-only search for code, files and conventions.</p><span class="when">Any time</span></div>
+        <div class="agent"><code>scout</code><p>Compares one public resource with what Idris has. Never installs or runs it.</p><span class="when">On request</span></div>
+        <div class="agent"><code>run-scorer</code><p>Scores one past run for one defect, for <code>/idris-stats</code>.</p><span class="when">Stats</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="commands" aria-labelledby="h-cmds">
+      <div class="sec-head"><p class="eyebrow">Reference</p><h2 id="h-cmds">Commands</h2></div>
+      <table class="cmd-table">
+        <thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
+        <tbody>
+          <tr><td><code>/idris</code></td><td>Runs a job end to end. It also starts by itself for feature-sized requests in plain chat.</td></tr>
+          <tr><td><code>/idris-new</code></td><td>Starts a new project from your idea or a document, then builds milestone 1.</td></tr>
+          <tr><td><code>/idris-setup</code></td><td>Sets up the flow in an existing repo and asks you to confirm the stage.</td></tr>
+          <tr><td><code>/idris-settings</code></td><td>Shows and changes the project's flow settings, such as the profile.</td></tr>
+          <tr><td><code>idris-office</code></td><td>Opens the local office for this project: four rooms, token use, agent settings. Add <code>status</code> or <code>stop</code>. Also <code>/idris-office</code>.</td></tr>
+          <tr><td><code>idris-showcase</code></td><td>Opens this site from a local address. Add <code>status</code> or <code>stop</code>. If the page stops answering, run it again.</td></tr>
+          <tr><td><code>/idris-scout &lt;link&gt;</code></td><td>Checks a public resource and answers skip, hold or trial. Installs nothing.</td></tr>
+          <tr><td><code>/idris-stats</code></td><td>Cost estimates and the statistics scan.</td></tr>
+          <tr><td><code>/idris-update</code></td><td>Fetches, shows what is new, and after your yes updates and reinstalls.</td></tr>
+          <tr><td><code>/doc-template</code></td><td>Learns a document template, then creates or updates documents from it.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section" id="settings" aria-labelledby="h-set">
+      <div class="sec-head"><p class="eyebrow">Reference</p><h2 id="h-set">Settings</h2></div>
+      <div class="grid-2">
+        <div class="card term"><h3>Pick a stage</h3><pre>flowctl init &lt;prototype|develop|release|work&gt;
+flowctl stage &lt;stage&gt; [--only-up]</pre><p>Setup suggests the stage from the repo; you only confirm it.</p></div>
+        <div class="card term"><h3>Switch the profile</h3><pre>/idris-settings set profile &lt;name&gt;</pre><p>Adds that profile's sensitive paths and removes none.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="h-faq">
+      <div class="sec-head"><p class="eyebrow">FAQ</p><h2 id="h-faq">Questions</h2></div>
+      <div class="faq">
+        <details open><summary>Do I run <code>/idris-setup</code> before my first job?</summary><div class="ans"><p>No. When the folder has no flow, <code>/idris</code> runs the setup steps itself, in this order:</p><ol class="setup-order"><li>Detect the repo</li><li>Check what it found</li><li>Show a summary</li><li>Ask you to confirm</li><li><code>flowctl init &lt;stage&gt;</code></li><li>Set the base branch</li><li>Report</li></ol></div></details>
+        <details><summary>Where did the old presets go?</summary><div class="ans"><p>v3.4.0 replaced the <code>solo</code> and <code>personal</code> presets with stages. An old flow file is read as a stage and rewritten on the next write.</p></div></details>
+        <details><summary>Does Idris always ask questions first?</summary><div class="ans"><p>Asking first is a global rule in <code>instructions/AGENTS.md</code>, not a pipeline step. The pipeline always waits for your plan approval.</p></div></details>
+        <details><summary>Does it work on Windows?</summary><div class="ans"><p>Yes, with its own installer. Some features are macOS and Linux only for now, such as the dashboard terminal; full parity comes in a later release.</p></div></details>
+        <details><summary>Can I skip E2E or the UX review?</summary><div class="ans"><p>Yes, with a reason: <code>jobctl waive-e2e</code> and <code>jobctl waive-ux</code>. The other checks have no waiver.</p></div></details>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <h2>Sources and credits</h2>
+    <p>Facts on these pages come from the Idris changelog, README and docs, the skill and agent files, and the git history.</p>
+    <p>Diagram ideas from <a href="https://github.com/cathrynlavery/diagram-design">github.com/cathrynlavery/diagram-design</a> (MIT, &copy; 2025 Cathryn Lavery). Design ideas only; no files copied.</p>
+    <p>Idris is plain HTML and CSS: no web fonts and no outside loads. Only the agent directory uses a small local script.</p>
+  </div>
+</footer>
+</body>
+</html>

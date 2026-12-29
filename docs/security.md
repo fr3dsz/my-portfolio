@@ -40,7 +40,10 @@ Consent: photos can show people other than the owner. Only publish photos of peo
 - `/admin` sends `X-Frame-Options: DENY`. All paths send `X-Content-Type-Options: nosniff` and a strict referrer policy.
 - Links from Sanity render only as `http(s):` or `mailto:` (`isSafeUrl` in `src/lib/content.js`).
 - A project with `status` "coming-soon" renders no link, even if `href` is set (`src/sections/Projects.jsx`). Unknown status values count as live.
-- Project screenshots are public once published. Check them for personal data, secrets, and internal paths first (`docs/workflows/projects-sanity.md`). The Done Means Proven page and card image stay high-level on purpose: no counts, role or tool names, or step order.
+- Project screenshots are public once published. Check them for personal data, secrets, and internal paths first (`docs/workflows/projects-sanity.md`).
+- The IDRIS showcase (`public/idris/`) is public and shows agent names, counts and step order on purpose. It has no link to the private repository, clone or install instruction, local path, email address, employer or client name, work-machine note, internal backlog reference, pull request number, commit id or work code host name (`docs/workflows/idris-showcase.md`). `/done-means-proven` redirects to it.
+- Text about work projects stays generic: no company, client, colleague or internal product name, figure, outcome, data or screenshot.
+- The content script `backend/my-portfolio/scripts/refresh-content.ts` is a dry run unless `--apply` is passed. Writing needs the signed-in user's Sanity token from the CLI; no token is stored in the repo. It saves a local, gitignored backup before it writes.
 - Admin code loads in its own chunk, only on `/admin`.
 
 ## Known gaps

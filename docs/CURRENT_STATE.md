@@ -4,7 +4,7 @@ Status of the portfolio project as of the last repository inspection. Everything
 
 ## What this is
 
-A single-page personal portfolio for **Luis Frederick Conda ("fr3dsz")**, a full-stack developer based in Manila, Philippines. Default section order: Hero (01), About (02), Personal Projects (03), Experience (04), Contact (05), then Footer. The order, visibility, titles, nav labels and anchors are editable in Sanity (Home Page Layout). A Testimonial component exists but is not available in the builder.
+A single-page personal portfolio for **Luis Frederick Conda ("fr3dsz")**, a Junior R&D Engineer based in Manila, Philippines, aiming to be an AI Engineer. Default section order: Hero (01), About (02), Personal Projects (03), Experience (04), Contact (05), then Footer. The order, visibility, titles, nav labels and anchors are editable in Sanity (Home Page Layout). A Testimonial component exists but is not available in the builder.
 
 Visual system: editorial-technical redesign (see `DESIGN-SPEC.md`) — no 3D, no parallax.
 
@@ -31,7 +31,9 @@ Backend studio (`backend/my-portfolio/`, Sanity 6.20, opens on the Dashboard; ho
 - **Sanity client**: project `cnu9hemn`, dataset `production`, `apiVersion 2024-01-01`, `useCdn: true` (`src/lib/sanity.js`).
 - **Live (Sanity-driven)**: page layout (Home Page Layout), Projects, Experiences, Site Settings (identity, availability, email, résumé, socials), About (bio, photo, currently, education, tech groups).
 - **Fallbacks** in `src/constants/index.js` (`defaultSettings`, `defaultAbout`, `defaultSections`) render until the singletons are filled in.
-- **Project status**: `project.status` (live or coming-soon; missing = live) drives the badge and hides the live link. The Bedazzled and Avelune documents and screenshots are content work done in `/admin`.
+- **Project status**: `project.status` (live or coming-soon; missing = live) drives the badge and hides the live link. The IDRIS and Bedazzled card text is set by `scripts/refresh-content.ts`; the Bedazzled photos and Avelune are content work done in `/admin`.
+- **IDRIS showcase**: static pages at `/idris/` (`public/idris/`, from idris `v4.3.0`, see `workflows/idris-showcase.md`). `/done-means-proven` redirects there.
+- **Pending after deploy**: the content script has to be run once to update role, hero, About, the IDRIS and Bedazzled cards, and to add Work Projects (`workflows/projects-sanity.md`). Until then the site shows the old CMS text.
 - **Seeded / backfilled** on 2026-10-25: `homePage`, `siteSettings`, `about` created; existing projects and experiences ranked. Both scripts are safe to re-run.
 
 ## Known issues / notable gaps

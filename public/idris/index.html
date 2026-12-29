@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Idris is one version-controlled setup for Claude Code: plan approval, a team of agents, checks that fit the job, and a merge gate. What it is and what it gives you.">
+<link rel="canonical" href="https://fr3dsz-portfolio.vercel.app/idris/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fr3dsz-portfolio.vercel.app/idris/">
+<meta property="og:title" content="Idris: a delivery flow for Claude Code">
+<meta property="og:description" content="Idris is one version-controlled setup for Claude Code: plan approval, a team of agents, checks that fit the job, and a merge gate. What it is and what it gives you.">
+<title>Idris: a delivery flow for Claude Code</title>
+<link rel="stylesheet" href="/idris/showcase/showcase.css"><link rel="icon" type="image/svg+xml" href="/idris/showcase/logo.svg">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-alert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 21 19.5H3Z"/><path d="M12 10v4.5M12 17h.01"/></g></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-gate" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5.5" r="2.5"/><circle cx="6" cy="18.5" r="2.5"/><circle cx="18" cy="12" r="2.5"/><path d="M6 8v8M7.8 7.3C10 10 12.5 12 15.5 12"/></g></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V6.5a1.5 1.5 0 0 1 3 0V12"/><path d="M11 11.5V5a1.5 1.5 0 0 1 3 0v6.5"/><path d="M14 11.5v-5a1.5 1.5 0 0 1 3 0V14a6 6 0 0 1-6 6h-.5a5.5 5.5 0 0 1-4.6-2.5L4.6 14a1.5 1.5 0 0 1 2.4-1.8L8 13.5"/></g></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8h.01"/></g></symbol>
+  <symbol id="i-laptop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M3 19h18"/></g></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 4l9 4.5-9 4.5-9-4.5z"/><path d="M3 13l9 4.5 9-4.5"/></g></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="11" width="13" height="9" rx="1.5"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></g></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16v4"/></g></symbol>
+  <symbol id="i-office" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3 20 7.5 12 12 4 7.5Z"/><path d="M4 7.5v9L12 21l8-4.5v-9M12 12v9"/></g></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/></g></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8" r="1.3" fill="currentColor"/></g></symbol>
+  <symbol id="i-team" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19c.6-3.4 3-5 6-5s5.4 1.6 6 5M15 14.2c2.6-.3 5 1 5.6 4.3"/></g></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/idris/">
+      <img class="logo" src="/idris/showcase/logo.svg" width="36" height="44" alt="Idris logo: a cut violet gem">
+      <span class="brand-rule" aria-hidden="true"></span>
+      <span><span class="brand-title">Idris</span><span class="brand-sub">A delivery flow for Claude Code</span></span>
+    </a>
+    <nav class="nav" aria-label="Showcase pages">
+      <a href="/idris/" aria-current="page">Home</a>
+      <a href="/idris/showcase/how-it-works.html">How it works</a>
+      <a href="/idris/showcase/docs.html">Docs</a>
+      <a href="/idris/showcase/history.html">History</a>
+      <a href="/idris/showcase/team.html">Agents &amp; skills</a>
+    </nav>
+    <a class="back" href="/"><svg class="ico-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Luis Conda<span class="sr">, back to portfolio</span></a>
+  </div>
+</header>
+
+<main id="content">
+  <div class="wrap">
+    <section class="hero" aria-labelledby="h-home">
+      <div class="hero-top">
+        <div>
+          <p class="eyebrow">Idris for Claude Code</p>
+          <h1 id="h-home">Ask for a feature. Idris plans it with you, builds it with a team of agents, and merges only what passed.</h1>
+          <p class="lede">Idris is one version-controlled setup for Claude Code: global instructions, skills, 15 agents, path-scoped rules and a settings baseline. A feature-sized request in plain chat becomes a job with its own git worktree, your approval, checks that fit the job, and a merge gate on the exact commit.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="/idris/showcase/how-it-works.html">Follow one prompt<svg class="ico-s" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+        <ul class="facts" aria-label="At a glance">
+          <li><span class="fact-ico"><svg class="ico" aria-hidden="true"><use href="#i-hand"/></svg></span><div><b>Nothing builds before your yes</b><span>Every job waits for plan approval, small ones too.</span></div></li>
+          <li><span class="fact-ico"><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg></span><div><b>Checks sized to the job</b><span>Four tiers and three stages decide which reviews run.</span></div></li>
+          <li><span class="fact-ico"><svg class="ico" aria-hidden="true"><use href="#i-gate"/></svg></span><div><b>One gate before any merge</b><span>Every verdict must be PASS on the commit that ships.</span></div></li>
+        </ul>
+      </div>
+
+      <figure class="stage">
+        <div class="scene">
+          <img src="/idris/showcase/office.webp" width="2240" height="1352" alt="The Idris office, drawn on sample data: four rooms around the Lead. Planning is top left with a planner and a designer at work, Build top right with a frontend and a backend engineer, Testing bottom right with an E2E verifier, Security and Review bottom left with a security reviewer. The Lead in the middle glows amber because one job needs you.">
+        </div>
+        <ul class="room-list" aria-label="Rooms in the picture">
+          <li><i class="dot"></i>Planning, 2 working</li><li><i class="dot"></i>Build, 2 working</li><li><i class="dot"></i>Testing, 1 working</li><li><i class="dot"></i>Security &amp; Review, 1 working</li>
+        </ul>
+        <figcaption class="stage-cap"><span>The office that <code>idris-office</code> opens, on sample data. Named robots are working, the others are off duty. The Lead glows amber when a job needs you.</span><a class="fig-link" href="/idris/showcase/how-it-works.html">What each step does<svg class="ico-s" aria-hidden="true"><use href="#i-arrow"/></svg></a></figcaption>
+      </figure>
+    </section>
+
+    <section class="section" aria-labelledby="h-gives">
+      <div class="sec-head"><p class="eyebrow">What it gives you</p><h2 id="h-gives">A careful team, without running one yourself</h2></div>
+      <div class="gives">
+        <div class="card give"><span class="fact-ico"><svg class="ico" aria-hidden="true"><use href="#i-pen"/></svg></span><h3>A plan you approve</h3><p>A planner writes the story and the blueprint: files, structure, tests and open questions. The gate blocks any spec you did not approve.</p></div>
+        <div class="card give"><span class="fact-ico"><svg class="ico" aria-hidden="true"><use href="#i-team"/></svg></span><h3>Fifteen agents, one job each</h3><p>Researcher, planner, designer, engineers, test runner, reviewers and an auditor, each with its own instructions and model.</p></div>
+        <div class="card give"><span class="fact-ico"><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg></span><h3>Checks that fit</h3><p>A small text-only job skips the browser test. A sensitive change gets validation, E2E and a deep audit at release.</p></div>
+        <div class="card give"><span class="fact-ico"><svg class="ico" aria-hidden="true"><use href="#i-gate"/></svg></span><h3>A gate on the exact commit</h3><p>The gate reruns the verify commands on HEAD, checks every changed file is inside the planned paths, and scans added lines for keys.</p></div>
+        <div class="card give"><span class="fact-ico"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg></span><h3>A guard on every session</h3><p>The guard hook blocks secret-file reads, key literals in written files, deletes outside the project, force pushes and pushes to main.</p></div>
+        <div class="card give"><span class="fact-ico"><svg class="ico" aria-hidden="true"><use href="#i-office"/></svg></span><h3>An office you can watch</h3><p><code>idris-office</code> opens a local site on 127.0.0.1: four rooms, exact token use per job, agent settings, skills, each pipeline, and what needs you.</p></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="h-new">
+      <div class="sec-head"><p class="eyebrow">Release</p><h2 id="h-new">What is in v4.3.0</h2><p>The changes since v4.2.0.</p></div>
+      <ul class="new-list">
+        <li><div><h3>Plans cover production</h3><p>Each plan picks the production points the change touches. Each one gets its own criterion.</p></div><span class="pill"><svg class="ico-s" aria-hidden="true"><use href="#i-tag"/></svg>CHANGELOG v4.3.0</span></li>
+        <li><div><h3>A Designer that looks first</h3><p>It opens pictures of the current screens, then decides one look. It draws no mockups.</p></div><span class="pill"><svg class="ico-s" aria-hidden="true"><use href="#i-tag"/></svg>CHANGELOG v4.3.0</span></li>
+        <li><div><h3>Mistakes become checks</h3><p>A finding that comes back in the same job needs a new check, or a reason why not.</p></div><span class="pill"><svg class="ico-s" aria-hidden="true"><use href="#i-tag"/></svg>CHANGELOG v4.3.0</span></li>
+        <li><div><h3>Go-live check</h3><p>Before a project's first release, it asks about backups, a tested restore, alerts and more.</p></div><span class="pill"><svg class="ico-s" aria-hidden="true"><use href="#i-tag"/></svg>CHANGELOG v4.3.0</span></li>
+        <li><div><h3>Proof you can see</h3><p>Each published job gets a page with pictures before and after, and what was tried.</p></div><span class="pill"><svg class="ico-s" aria-hidden="true"><use href="#i-tag"/></svg>CHANGELOG v4.3.0</span></li>
+        <li><div><h3>Four terminals, any folder</h3><p>Choose any folder and run up to four sessions side by side.</p></div><span class="pill"><svg class="ico-s" aria-hidden="true"><use href="#i-tag"/></svg>CHANGELOG v4.3.0</span></li>
+      </ul>
+      <p class="note"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><span>The source is private. I'm happy to walk you through it. <a href="https://www.linkedin.com/in/luis-frederick-conda-33a836336">Get in touch</a></span></p>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <h2>Sources and credits</h2>
+    <p>Facts on these pages come from the Idris changelog, README and docs, the skill and agent files, and the git history.</p>
+    <p>Diagram ideas from <a href="https://github.com/cathrynlavery/diagram-design">github.com/cathrynlavery/diagram-design</a> (MIT, &copy; 2025 Cathryn Lavery). Design ideas only; no files copied.</p>
+    <p>Idris is plain HTML and CSS: no web fonts and no outside loads. Only the agent directory uses a small local script.</p>
+  </div>
+</footer>
+</body>
+</html>

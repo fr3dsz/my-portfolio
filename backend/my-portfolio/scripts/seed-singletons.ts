@@ -6,6 +6,7 @@
 // Tech stack groups are left empty (they reference techStack documents); the
 // frontend falls back to its built-in groups until you fill them in.
 import {getCliClient} from 'sanity/cli'
+import {bio, hero, projectsNav, role, workSection} from './site-content'
 
 const client = getCliClient({apiVersion: '2024-01-01'})
 
@@ -15,7 +16,7 @@ const siteSettings = {
   _id: 'siteSettings',
   _type: 'siteSettings',
   name: 'Luis Conda',
-  role: 'Full-stack developer',
+  role,
   location: 'Manila, PH',
   timeZone: 'Asia/Manila',
   availableForWork: true,
@@ -32,9 +33,7 @@ const about = {
   _id: 'about',
   _type: 'about',
   heading: "Hi, I'm Luis Conda",
-  bio: [
-    "I enjoy building software that solves real problems through full-stack projects and hands-on development. I've worked with different technologies in academic projects and focus more on understanding how systems work.",
-  ],
+  bio,
 }
 
 // Mirrors defaultSections in the frontend's src/constants/index.js.
@@ -52,12 +51,11 @@ const homePage = {
     section('heroSection', {
       navLabel: 'Home',
       anchor: 'home',
-      standfirst:
-        "I'm a full-stack developer growing into an *AI engineer* — using AI to build faster and ship better, and turning every hurdle into the next thing I learn.",
-      goal: 'AI Engineer',
+      ...hero,
     }),
     section('aboutSection', {title: 'About Me', navLabel: 'About', anchor: 'about'}),
-    section('projectsSection', {title: 'Personal Projects', navLabel: 'Work', anchor: 'work'}),
+    section('projectsSection', {title: 'Personal Projects', ...projectsNav}),
+    workSection,
     section('experienceSection', {title: 'Experience', navLabel: 'Experience', anchor: 'experience'}),
     section('contactSection', {
       title: 'Contact',

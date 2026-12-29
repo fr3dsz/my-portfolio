@@ -47,8 +47,8 @@ const Navbar = ({ links, homeHref }) => {
               {links.map((link) => {
                 const isActive = active === link.href.slice(1);
                 return (
-                  <a key={link.href} href={link.href} className="group font-mono text-xs uppercase tracking-[0.15em]">
-                    <span className={isActive ? "text-accent" : "text-stone/70"}>{link.code} /</span>{" "}
+                  <a key={link.href} href={link.href} className="group -my-3 py-3 font-mono text-xs uppercase tracking-[0.15em]">
+                    <span className={`hidden lg:inline ${isActive ? "text-accent" : "text-stone/80"}`}>{link.code} /</span>{" "}
                     <span className={isActive ? "text-ink" : "text-stone group-hover:text-ink"}>{link.label}</span>
                     <span className={`mt-1 block h-px bg-accent transition-transform duration-200 origin-left ${isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}`} />
                   </a>
@@ -59,7 +59,7 @@ const Navbar = ({ links, homeHref }) => {
               onClick={() => setIsOpen(!isOpen)}
               aria-expanded={isOpen}
               aria-controls="mobile-nav"
-              className="font-mono text-xs uppercase tracking-[0.15em] text-stone transition-colors hover:text-ink md:hidden"
+              className="-my-3.5 py-3.5 font-mono text-xs uppercase tracking-[0.15em] text-stone transition-colors hover:text-ink md:hidden"
             >
               {isOpen ? "Close" : "Menu"}
             </button>
@@ -74,7 +74,7 @@ const Navbar = ({ links, homeHref }) => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-10 bg-canvas pt-24 md:hidden"
+            className="fixed inset-0 z-10 overflow-y-auto bg-canvas pt-24 md:hidden"
           >
             <nav className="c-space" aria-label="Mobile">
               {links.map((link) => (
@@ -84,7 +84,7 @@ const Navbar = ({ links, homeHref }) => {
                   onClick={() => setIsOpen(false)}
                   className="flex items-baseline gap-4 border-b border-line py-6 font-mono text-2xl text-stone transition-colors hover:text-ink"
                 >
-                  <span className="text-sm text-stone/60">{link.code} /</span>
+                  <span className="text-sm text-stone/80">{link.code} /</span>
                   {link.label}
                 </a>
               ))}

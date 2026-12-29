@@ -16,12 +16,13 @@ export const defaultSettings = {
   ],
 };
 
-const localIcon = (file) => `assets/logos/${file}.svg`;
+const localIcon = (file) => `/assets/logos/${file}.svg`;
 
 export const defaultAbout = {
   heading: "",
   bio: [
-    "I enjoy building software that solves real problems through full-stack projects and hands-on development. I've worked with different technologies in academic projects and focus more on understanding how systems work.",
+    "I work as a Junior R&D Engineer, and my goal is to become an AI Engineer. I'm getting there by building tools around AI coding agents and checking what they produce.",
+    "My biggest personal project is IDRIS, my workflow for AI coding agents. I also build full-stack apps on my own, from the data model to the interface, such as a live booking site for a nail studio.",
   ],
   photo: null,
   currently: [],
@@ -30,27 +31,43 @@ export const defaultAbout = {
     {
       label: "Languages",
       items: [
-        { name: "C++", iconUrl: localIcon("cplusplus") },
-        { name: "C#", iconUrl: localIcon("csharp") },
+        { name: "TypeScript", iconUrl: localIcon("typescript") },
         { name: "JavaScript", iconUrl: localIcon("javascript") },
+        { name: "Python", iconUrl: localIcon("python") },
+        { name: "Java", iconUrl: localIcon("java") },
+        { name: "C#", iconUrl: localIcon("csharp") },
+        { name: "C++", iconUrl: localIcon("cplusplus") },
+        { name: "Bash", iconUrl: localIcon("bash") },
       ],
     },
     {
       label: "Frontend",
       items: [
         { name: "React", iconUrl: localIcon("react") },
+        { name: "Next.js", iconUrl: localIcon("nextjs") },
+        { name: "Angular", iconUrl: localIcon("angular") },
         { name: "HTML", iconUrl: localIcon("html5") },
         { name: "CSS", iconUrl: localIcon("css3") },
         { name: "Tailwind CSS", iconUrl: localIcon("tailwindcss") },
       ],
     },
     {
-      label: "Tooling",
+      label: "Backend & data",
       items: [
+        { name: "Spring Boot", iconUrl: localIcon("springboot") },
+        { name: "PostgreSQL", iconUrl: localIcon("postgresql") },
+        { name: "Sanity", iconUrl: localIcon("sanity") },
+      ],
+    },
+    {
+      label: "AI & tooling",
+      items: [
+        { name: "Claude Code", iconUrl: localIcon("claudecode") },
+        { name: "Google Apps Script", iconUrl: localIcon("googleappsscript") },
         { name: "Git", iconUrl: localIcon("git") },
         { name: "GitHub", iconUrl: localIcon("github") },
         { name: "Vite", iconUrl: localIcon("vitejs") },
-        { name: "Microsoft", iconUrl: localIcon("microsoft") },
+        { name: "Vercel", iconUrl: localIcon("vercel") },
       ],
     },
   ],
@@ -65,7 +82,7 @@ export const defaultSections = [
     navLabel: "Home",
     anchor: "home",
     standfirst:
-      "I'm a full-stack developer growing into an *AI engineer* — using AI to build faster and ship better, and turning every hurdle into the next thing I learn.",
+      "I'm a Junior R&D Engineer, aiming to be an *AI Engineer*. My biggest project is IDRIS, a workflow that makes AI coding agents prove their work, and I build full-stack apps on my own.",
     goal: "AI Engineer",
   },
   { _key: "about", _type: "aboutSection", title: "About Me", navLabel: "About", anchor: "about" },
