@@ -49,4 +49,34 @@ Privacy check before uploading, since everything in the image becomes public:
 - No real customer or personal data: names, emails, phone numbers, addresses, order or payment details. Use sample data.
 - No secrets: API keys, tokens, URLs with credentials, environment values, admin or dashboard sessions.
 - No internal hostnames, local file paths, or browser tabs and bookmarks that reveal other work.
-- For Done Means Proven, show that it was built, not how it works inside: keep the image to the generic pipeline in `public/assets/done-means-proven-card.png` (source: `.svg`).
+- For IDRIS, use the office picture from the public showcase (`public/idris/showcase/office.webp`), which is drawn on sample data.
+
+## Refresh the portfolio content
+
+`backend/my-portfolio/scripts/refresh-content.ts` updates the role, About text, hero, the IDRIS and Bedazzled cards, and adds the Work Projects section. The seed script never overwrites, so it cannot do this.
+
+Order:
+
+1. Merge and deploy to `main`.
+2. Check that `/idris/` loads on the live site. Run earlier, the IDRIS card would lead to a missing page.
+3. From `backend/my-portfolio`, run the dry run and read every old and new value. Text edited in `/admin` shows as the old value and would be replaced.
+
+   ```bash
+   npx sanity exec scripts/refresh-content.ts
+   ```
+
+4. Publish or discard any draft of a target document, then apply:
+
+   ```bash
+   npx sanity exec scripts/refresh-content.ts --with-user-token -- --apply
+   ```
+
+The script writes everything in one transaction and first saves the current documents to a local backup file that git ignores. It prints the backup path and the restore command. If it stops, it says why and what to do next.
+
+To restore, run from `backend/my-portfolio`, with the backup file from `scripts/backups.local/`:
+
+```bash
+npx sanity datasets import "<backup file>" --dataset production --replace
+```
+
+This replaces the five backed-up documents, so later edits to them are lost. Document history in the Studio also works.

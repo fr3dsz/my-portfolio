@@ -4,6 +4,12 @@ History derived from the git log (newest first). Future entries should be append
 
 ## Unreleased
 
+- The IDRIS showcase is published at `/idris/` and replaces the "Done Means Proven" page and card image. `/done-means-proven` redirects to it.
+- The page title is "Luis Conda - Portfolio". The default copy introduces a Junior R&D Engineer aiming to be an AI Engineer.
+- The tech stack lists four groups with full-color icons. "Microsoft" is removed.
+- The navigation hides section numbers between 768 and 1023 px so six links fit.
+- New content script `refresh-content.ts` (dry run by default) updates the CMS text and cards and adds a Work Projects section.
+
 ## v1.1.0 — 2026-11-02
 
 - Projects can have up to 8 photos (Studio and `/admin`, with alt text and optional captions). The project modal shows them as a carousel with buttons, dots, a counter, arrow keys, and swipe. The old single image still works when Photos is empty.
