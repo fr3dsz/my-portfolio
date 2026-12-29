@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How Idris grew from an OpenCode setup into a delivery flow for Claude Code, release by release.">
+<link rel="canonical" href="https://fr3dsz-portfolio.vercel.app/idris/showcase/history.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fr3dsz-portfolio.vercel.app/idris/showcase/history.html">
+<meta property="og:title" content="History | Idris">
+<meta property="og:description" content="How Idris grew from an OpenCode setup into a delivery flow for Claude Code, release by release.">
+<title>History | Idris</title>
+<link rel="stylesheet" href="/idris/showcase/showcase.css"><link rel="icon" type="image/svg+xml" href="/idris/showcase/logo.svg">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-alert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 21 19.5H3Z"/><path d="M12 10v4.5M12 17h.01"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-office" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3 20 7.5 12 12 4 7.5Z"/><path d="M4 7.5v9L12 21l8-4.5v-9M12 12v9"/></g></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8" r="1.3" fill="currentColor"/></g></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/idris/">
+      <img class="logo" src="/idris/showcase/logo.svg" width="36" height="44" alt="Idris logo: a cut violet gem">
+      <span class="brand-rule" aria-hidden="true"></span>
+      <span><span class="brand-title">Idris</span><span class="brand-sub">A delivery flow for Claude Code</span></span>
+    </a>
+    <nav class="nav" aria-label="Showcase pages">
+      <a href="/idris/">Home</a>
+      <a href="/idris/showcase/how-it-works.html">How it works</a>
+      <a href="/idris/showcase/docs.html">Docs</a>
+      <a href="/idris/showcase/history.html" aria-current="page">History</a>
+      <a href="/idris/showcase/team.html">Agents &amp; skills</a>
+    </nav>
+    <a class="back" href="/"><svg class="ico-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Luis Conda<span class="sr">, back to portfolio</span></a>
+  </div>
+</header>
+
+<main id="content">
+  <div class="wrap">
+    <section class="hero page-hero" aria-labelledby="h-hist">
+      <p class="eyebrow">History</p>
+      <h1 id="h-hist">From an OpenCode setup to Idris</h1>
+      <p class="lede">Idris grew release by release, often from a run that went wrong. Every entry names its source.</p>
+    </section>
+
+    <section class="section" id="timeline" aria-labelledby="h-tl">
+      <h2 id="h-tl" class="sr">Timeline</h2>
+      <ol class="eras" role="list" aria-label="Eras">
+        <li class="era unk"><b>opencode-setup</b><span>Before 2026-10-26. Not recorded in this repo.</span></li>
+        <li class="era"><b>Claude setup</b><span>v1.0.0 to v1.1.0, Oct 26 to 31</span></li>
+        <li class="era"><b>ai-setup</b><span>v2.0.0 to v2.7.0, Nov 2 to 21</span></li>
+        <li class="era"><b>Idris</b><span>v2.8.0 onward, from Nov 22</span></li>
+      </ol>
+      <ol class="tl" role="list">
+        <li class="tl-item big"><div class="tl-date"><b>2026-10-26</b><span>v1.0.0</span></div><span class="tl-dot"><svg class="ico-s" aria-hidden="true"><use href="#i-tag"/></svg></span><div class="tl-body"><span class="tl-kind k-rel">Release</span><h3>A standalone Claude Code setup</h3><p>Split out of opencode-setup with the <code>clarify</code>, <code>project-structure</code> and <code>browser-testing</code> skills, a security reviewer and a lint script. OpenCode became a separate backup setup.</p><span class="src"><b>Source</b><code>CHANGELOG v1.0.0</code></span></div></li>
+        <li class="tl-item"><div class="tl-date"><b>2026-10-31</b><span>v1.1.0</span></div><span class="tl-dot"><svg class="ico-s" aria-hidden="true"><use href="#i-tag"/></svg></span><div class="tl-body"><span class="tl-kind k-rel">Release</span><h3>The first flow, and OpenCode retired</h3><p>The guard hook, one job per worktree, and a merge gate that reruns the verify commands on the exact reviewed commit. The same day the core became tool-neutral and OpenCode support was retired.</p><span class="src"><b>Source</b><code>CHANGELOG v1.1.0</code></span></div></li>
+        <li class="tl-item"><div class="tl-date"><b>2026-11-02</b><span>v2.0.0</span></div><span class="tl-dot"><svg class="ico-s" aria-hidden="true"><use href="#i-tag"/></svg></span><div class="tl-body"><span class="tl-kind k-rel">Release</span><h3>ai-setup and a real team</h3><p>Renamed to ai-setup, with OpenCode support gone. New roles: researcher, planner, two engineers, e2e-verifier and validator. Fixed: the fullstack browser check had never run.</p><span class="src"><b>Source</b><code>CHANGELOG v2.0.0</code></span></div></li>
+        <li class="tl-item"><div class="tl-date"><b>2026-11-06</b><span>v2.2.0 to v2.5.0</span></div><span class="tl-dot"><svg class="ico-s" aria-hidden="true"><use href="#i-tag"/></svg></span><div class="tl-body"><span class="tl-kind k-rel">Releases</span><h3>Mobile checks and work mode</h3><p>E2E on devices through Maestro, and a work mode that ends at a draft and never merges.</p><span class="src"><b>Source</b><code>CHANGELOG v2.2.0, v2.5.0</code></span></div></li>
+        <li class="tl-item"><div class="tl-date"><b>2026-11-21</b><span>v2.7.0</span></div><span class="tl-dot"><svg class="ico-s" aria-hidden="true"><use href="#i-tag"/></svg></span><div class="tl-body"><span class="tl-kind k-rel">Release</span><h3>Flow by default</h3><p>Feature-sized requests in plain chat start the flow. Every job waits for plan approval. Phases and <code>docs/STATUS.md</code> arrive.</p><span class="src"><b>Source</b><code>CHANGELOG v2.7.0</code></span></div></li>
+        <li class="tl-item big"><div class="tl-date"><b>2026-11-22</b><span>v2.8.0</span></div><span class="tl-dot"><svg class="ico-s" aria-hidden="true"><use href="#i-tag"/></svg></span><div class="tl-body"><span class="tl-kind k-rel">Release</span><h3>Renamed to Idris</h3><p>The move exposed a stale panel path after the folder rename, noted for a fix.</p><span class="src"><b>Source</b><code>CHANGELOG v2.8.0</code></span></div></li>
+        <li class="tl-item prob"><div class="tl-date"><b>2026-11-22</b><span>building Slice 2</span></div><span class="tl-dot"><svg class="ico-s" aria-hidden="true"><use href="#i-alert"/></svg></span><div class="tl-body"><span class="tl-kind k-prob"><svg class="ico-s" aria-hidden="true"><use href="#i-alert"/></svg>Problems met</span><h3>A replay escaped its clone</h3><ul><li>The first replay ran before containment existed, followed the backlog rule and appended a line to the real backlog file. Replays now run sandboxed.</li><li>A test run beside an E2E run found a <code>__pycache__</code> the other had created, and a suite beside real replays took 37 minutes instead of about 2.</li><li>Mutation checks left an orphaned replay and six endless wait loops running.</li></ul><span class="src"><b>Source</b><code>CHANGELOG v3.3.0 (Fixed)</code></span></div></li>
+        <li class="tl-item"><div class="tl-date"><b>2026-11-24</b><span>v2.9.0</span></div><span class="tl-dot"><svg class="ico-s" aria-hidden="true"><use href="#i-tag"/></svg></span><div class="tl-body"><span class="tl-kind k-rel">Release</span><h3>One review round per commit</h3><p>All findings go back in one send-back, with a limit of 2 per finding and 4 in total. The UI reviewer and the deep security auditor join.</p><span class="src"><b>Source</b><code>CHANGELOG v2.9.0</code></span></div></li>
+        <li class="tl-item"><div class="tl-date"><b>2026-11-26</b><span>v3.0.0</span></div><span class="tl-dot"><svg class="ico-s" aria-hidden="true"><use href="#i-tag"/></svg></span><div class="tl-body"><span class="tl-kind k-rel">Release</span><h3>Root-cause fixes and the <code>/idris</code> name</h3><p>Fix rounds start from a proven root cause. Commands are renamed to <code>/idris</code> and its family. <code>install.cmd</code> arrives for locked-down Windows.</p><span class="src"><b>Source</b><code>CHANGELOG v3.0.0</code></span></div></li>
+        <li class="tl-item"><div class="tl-date"><b>2026-11-27</b><span>v3.1.0 to v3.2.0</span></div><span class="tl-dot"><svg class="ico-s" aria-hidden="true"><use href="#i-tag"/></svg></span><div class="tl-body"><span class="tl-kind k-rel">Releases</span><h3>Windows jobs and a shorter skill</h3><p>Jobs no longer crash where symlinks are not allowed; the <code>/idris</code> skill shrank from 18,839 to 14,924 bytes.</p><span class="src"><b>Source</b><code>CHANGELOG v3.1.0, v3.2.0</code></span></div></li>
+        <li class="tl-item"><div class="tl-date"><b>2026-12-11</b><span>v3.3.0</span></div><span class="tl-dot"><svg class="ico-s" aria-hidden="true"><use href="#i-tag"/></svg></span><div class="tl-body"><span class="tl-kind k-rel">Release</span><h3>Risk tiers</h3><p><code>tiny</code>, <code>ui</code>, <code>standard</code> and <code>sensitive</code> decide the checks; one deep audit per release; the <code>ai</code> profile.</p><span class="src"><b>Source</b><code>CHANGELOG v3.3.0</code></span></div></li>
+        <li class="tl-item"><div class="tl-date"><b>2026-12-16</b><span>v3.4.0</span></div><span class="tl-dot"><svg class="ico-s" aria-hidden="true"><use href="#i-tag"/></svg></span><div class="tl-body"><span class="tl-kind k-rel">Release</span><h3>Stages and the designer</h3><p>Stages replace the <code>solo</code> and <code>personal</code> presets; UI jobs get mockups first; review rules are borrowed from other agent flows.</p><span class="src"><b>Source</b><code>CHANGELOG v3.4.0</code></span></div></li>
+        <li class="tl-item big"><div class="tl-date"><b>2026-12-17</b><span>v4.0.0</span></div><span class="tl-dot"><svg class="ico-s" aria-hidden="true"><use href="#i-office"/></svg></span><div class="tl-body"><span class="tl-kind k-rel"><svg class="ico-s" aria-hidden="true"><use href="#i-check"/></svg>Release</span><h3>The office dashboard, and this showcase</h3><p>A UI redesign had shipped with no picture of the screen it replaced, and the user found it no better. Phase 4 replaced it with six pages on one header, an office of eight equal rooms, and a terminal.</p><span class="src"><b>Source</b><code>CHANGELOG v4.0.0</code></span></div></li>
+        <li class="tl-item big"><div class="tl-date"><b>2026-12-22</b><span>v4.1.0</span></div><span class="tl-dot"><svg class="ico-s" aria-hidden="true"><use href="#i-office"/></svg></span><div class="tl-body"><span class="tl-kind k-rel">Release</span><h3>Four rooms, limits and models</h3><p>The office shrinks from eight rooms to four around a Lead at a command desk. It shows the Claude limits, exact usage, solo work, and the model of every agent.</p><span class="src"><b>Source</b><code>CHANGELOG v4.1.0</code></span></div></li>
+        <li class="tl-item"><div class="tl-date"><b>2026-12-25</b><span>v4.2.0</span></div><span class="tl-dot"><svg class="ico-s" aria-hidden="true"><use href="#i-tag"/></svg></span><div class="tl-body"><span class="tl-kind k-rel">Release</span><h3>A steadier Office</h3><p>The view-only Office and the Showcase keep fixed local addresses, the Office shows handovers between agents, and the gate reuses its own passing test run on an unchanged commit.</p><span class="src"><b>Source</b><code>CHANGELOG v4.2.0</code></span></div></li>
+        <li class="tl-item"><div class="tl-date"><b>2026-12-25</b><span>v4.3.0</span></div><span class="tl-dot"><svg class="ico-s" aria-hidden="true"><use href="#i-tag"/></svg></span><div class="tl-body"><span class="tl-kind k-now"><svg class="ico-s" aria-hidden="true"><use href="#i-check"/></svg>Now</span><h3>Production points and proof</h3><p>Every new job plans its production points, a finding that comes back needs a new check or a reason, each published job gets a proof page, and the terminal runs up to four sessions side by side.</p><span class="src"><b>Source</b><code>CHANGELOG v4.3.0</code></span></div></li>
+      </ol>
+    </section>
+
+    <section class="section" aria-labelledby="h-q">
+      <div class="questions">
+        <h2 id="h-q">Not on this page yet</h2>
+        <p class="muted">The repo does not record these, so they are left off rather than guessed:</p>
+        <ul><li>When opencode-setup started, and its first version.</li><li>What it first did under OpenCode.</li><li>The first real problem in the Claude setup before 2026-10-26.</li></ul>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <h2>Sources and credits</h2>
+    <p>Facts on these pages come from the Idris changelog, README and docs, the skill and agent files, and the git history.</p>
+    <p>Diagram ideas from <a href="https://github.com/cathrynlavery/diagram-design">github.com/cathrynlavery/diagram-design</a> (MIT, &copy; 2025 Cathryn Lavery). Design ideas only; no files copied.</p>
+    <p>Idris is plain HTML and CSS: no web fonts and no outside loads. Only the agent directory uses a small local script.</p>
+  </div>
+</footer>
+</body>
+</html>

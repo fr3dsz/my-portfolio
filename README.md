@@ -1,10 +1,10 @@
 # fr3dsz — Portfolio
 
-The personal portfolio of Luis Conda (fr3dsz), a full-stack developer in Manila, Philippines, growing into AI engineering.
+The personal portfolio of Luis Conda (fr3dsz), a Junior R&D Engineer in Manila, Philippines, aiming to be an AI Engineer.
 
 **Live site:** [fr3dsz-portfolio.vercel.app](https://fr3dsz-portfolio.vercel.app)
 
-**Case study:** [Done Means Proven](https://fr3dsz-portfolio.vercel.app/done-means-proven/), on how I made my AI coding agent prove its work.
+**IDRIS showcase:** [fr3dsz-portfolio.vercel.app/idris/](https://fr3dsz-portfolio.vercel.app/idris/), on the workflow that makes my AI coding agents prove their work. Its source is private.
 
 ## Tech Stack
 
@@ -24,7 +24,7 @@ src/
 ├── lib/          Sanity client and queries
 └── constants/    Fallback content
 public/
-└── done-means-proven/   Standalone case study page
+└── idris/       Static IDRIS showcase
 backend/my-portfolio/    Sanity Studio
 docs/                    Architecture, decisions, security, and workflows
 ```
@@ -56,6 +56,8 @@ The site is a single page. Section order, visibility, titles, and navigation lab
 - **Personal Projects:** project showcase
 - **Experience:** work history
 - **Contact:** email and social links
+
+A "Work Projects" text section sits between Personal Projects and Experience once the content script has run (`docs/workflows/projects-sanity.md`).
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/CURRENT_STATE.md](docs/CURRENT_STATE.md) for more detail.
 

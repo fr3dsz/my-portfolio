@@ -12,6 +12,7 @@ repo root
 ├── eslint.config.js      # flat config
 ├── public/               # static assets served at /
 │   ├── assets/           # SVG logos, copy icons, project images
+│   ├── idris/            # static IDRIS showcase
 ├── src/
 │   ├── main.jsx          # createRoot -> <App/>
 │   ├── App.jsx           # section composition
@@ -93,9 +94,26 @@ A custom admin panel modelled on the Bedazzled project, built on the Sanity App 
 - **Pages**: Dashboard (counts, content checklist, recent edits), Page layout (`homePage.sections`: reorder, show/hide, nav label, anchor, per-type copy, add sections), Projects, Experience, Tech stack (list + editor each), About, Site settings.
 - **Styling**: the site's own tokens (`src/index.css`); one admin-only semantic token, `--color-danger`. Shared class strings in `src/admin/styles.js`.
 
+## Static showcase and icons
+
+`public/idris/` is a static copy of the IDRIS showcase, outside the React app (`docs/workflows/idris-showcase.md`).
+
+The fallback tech stack in `src/constants/index.js` uses the icons in `public/assets/logos/`. Added icons and their sources:
+
+| Files | Source | Change |
+|---|---|---|
+| `bash`, `nextjs`, `springboot`, `postgresql`, `sanity`, `claudecode`, `googleappsscript`, `vercel` | [Simple Icons](https://simpleicons.org) 16.42.0 (CC0-1.0) | fill color added |
+| `python`, `java`, `typescript`, `angular` | [Devicon](https://devicon.dev) 2.17.0 (MIT) | TypeScript and Angular (`angularjs` mark) colors adjusted |
+
+The marks remain trademarks of their owners.
+
+## Content scripts
+
+`backend/my-portfolio/scripts/site-content.ts` holds the copy sent to the CMS, used by `seed-singletons.ts` and `refresh-content.ts`. The defaults in `src/constants/index.js` are a hand-kept mirror of it.
+
 ## Configuration highlights
 
 - `vite.config.js`: `@vitejs/plugin-react` + `@tailwindcss/vite`.
-- `vercel.json`: Vite framework preset; rewrites `/admin` and `/admin/*` to `index.html` so the custom admin's client-side routes load.
+- `vercel.json`: Vite framework preset; rewrites `/admin` and `/admin/*` to `index.html` so the custom admin's client-side routes load, and permanently redirects `/done-means-proven` (and below) to `/idris/`.
 - `eslint.config.js`: `@eslint/js` recommended + `react-hooks` + `react-refresh`, browser globals, ignores `dist`, allows unused vars matching `^[A-Z_]` or `motion`.
 - Sanity studio uses `dashboardTool` + `structureTool` + `visionTool`; CLI sets `studioHost`/`appId` and enables auto-updates.

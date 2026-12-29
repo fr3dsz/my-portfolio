@@ -3,12 +3,12 @@ export function Frameworks({ groups }) {
     <div className="border-y border-line">
       {groups.map((group) => (
         <div key={group.label} className="border-b border-line py-4 last:border-b-0">
-          <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-stone/70">{group.label}</p>
-          <ul className="flex flex-wrap gap-x-6 gap-y-2.5">
+          <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-stone/80">{group.label}</p>
+          <ul className="flex flex-wrap gap-x-6 gap-y-3">
             {group.items.map(({ name, iconUrl }) => (
-              <li key={name} className="group flex items-center gap-2">
-                {iconUrl && <img src={iconUrl} alt="" className="size-4 opacity-50 saturate-0 transition duration-200 group-hover:opacity-100 group-hover:saturate-100" />}
-                <span className="font-mono text-sm text-stone transition-colors group-hover:text-ink">{name}</span>
+              <li key={name} className="flex items-center gap-2">
+                {iconUrl && <img src={iconUrl} alt="" width="20" height="20" className="size-5 shrink-0 object-contain" />}
+                <span className="font-mono text-sm text-stone">{name}</span>
               </li>
             ))}
           </ul>

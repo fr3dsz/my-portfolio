@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="What happens to one prompt in Idris, from activation to the merge gate, and which checks each tier and stage runs.">
+<link rel="canonical" href="https://fr3dsz-portfolio.vercel.app/idris/showcase/how-it-works.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fr3dsz-portfolio.vercel.app/idris/showcase/how-it-works.html">
+<meta property="og:title" content="How it works | Idris">
+<meta property="og:description" content="What happens to one prompt in Idris, from activation to the merge gate, and which checks each tier and stage runs.">
+<title>How it works | Idris</title>
+<link rel="stylesheet" href="/idris/showcase/showcase.css"><link rel="icon" type="image/svg+xml" href="/idris/showcase/logo.svg">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></g></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M10 12h5M10 16h5"/></g></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4"/><path d="M6 4h11l-2 4 2 4H6"/></g></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3h5M10.5 3v6.2L5.2 18.4A1.7 1.7 0 0 0 6.7 21h10.6a1.7 1.7 0 0 0 1.5-2.6L13.5 9.2V3"/><path d="M7.5 15h9"/></g></symbol>
+  <symbol id="i-gate" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5.5" r="2.5"/><circle cx="6" cy="18.5" r="2.5"/><circle cx="18" cy="12" r="2.5"/><path d="M6 8v8M7.8 7.3C10 10 12.5 12 15.5 12"/></g></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V6.5a1.5 1.5 0 0 1 3 0V12"/><path d="M11 11.5V5a1.5 1.5 0 0 1 3 0v6.5"/><path d="M14 11.5v-5a1.5 1.5 0 0 1 3 0V14a6 6 0 0 1-6 6h-.5a5.5 5.5 0 0 1-4.6-2.5L4.6 14a1.5 1.5 0 0 1 2.4-1.8L8 13.5"/></g></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 4l9 4.5-9 4.5-9-4.5z"/><path d="M3 13l9 4.5 9-4.5"/></g></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M7 12h10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/></g></symbol>
+  <symbol id="i-q" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17h.01"/></g></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M20 20l-5-5"/></g></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.3-3 7.7-7 9.5-4-1.8-7-5.2-7-9.5V6z"/><path d="M9 12l2 2 4-4"/></g></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/idris/">
+      <img class="logo" src="/idris/showcase/logo.svg" width="36" height="44" alt="Idris logo: a cut violet gem">
+      <span class="brand-rule" aria-hidden="true"></span>
+      <span><span class="brand-title">Idris</span><span class="brand-sub">A delivery flow for Claude Code</span></span>
+    </a>
+    <nav class="nav" aria-label="Showcase pages">
+      <a href="/idris/">Home</a>
+      <a href="/idris/showcase/how-it-works.html" aria-current="page">How it works</a>
+      <a href="/idris/showcase/docs.html">Docs</a>
+      <a href="/idris/showcase/history.html">History</a>
+      <a href="/idris/showcase/team.html">Agents &amp; skills</a>
+    </nav>
+    <a class="back" href="/"><svg class="ico-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Luis Conda<span class="sr">, back to portfolio</span></a>
+  </div>
+</header>
+
+<main id="content">
+  <div class="wrap">
+    <section class="hero page-hero" aria-labelledby="h-how">
+      <p class="eyebrow">How it works</p>
+      <h1 id="h-how">What happens to your prompt</h1>
+      <p class="lede">From one sentence in chat to a merged commit: who acts, what they write, and where you decide.</p>
+    </section>
+
+    <section class="section" id="activation" aria-labelledby="h-act">
+      <div class="sec-head"><p class="eyebrow">Activation</p><h2 id="h-act">Three ways Idris starts</h2></div>
+      <div class="ways">
+        <div class="card"><span class="fact-ico"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg></span><h3>Plain chat</h3><p>The Delivery Flow rule in <code>instructions/AGENTS.md</code> starts the flow for feature-sized work: new behavior, a change across more than one file, or work that should end in a merge.</p><p>Questions, reviews and one-line edits stay in chat.</p></div>
+        <div class="card"><span class="fact-ico"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg></span><h3>The <code>idris</code> skill</h3><p>The skill the rule calls. It plans first, asks to proceed, and builds only after a yes. In a folder with no flow yet, it runs the setup steps itself.</p></div>
+        <div class="card"><span class="fact-ico"><svg class="ico" aria-hidden="true"><use href="#i-pen"/></svg></span><h3>Typed commands</h3><p>These run only when you type them.</p><div class="cmds"><code>/idris</code><code>/idris-new</code><code>/idris-setup</code><code>/idris-settings</code><code>/idris-stats</code><code>/idris-update</code><code>/doc-template</code></div></div>
+      </div>
+    </section>
+
+    <section class="section" id="prompt-journey" aria-labelledby="h-journey">
+      <div class="sec-head"><p class="eyebrow">The journey</p><h2 id="h-journey">One prompt, end to end</h2></div>
+      <div class="prompt"><span>Example prompt</span><q>Add a dark mode toggle to the settings page.</q></div>
+      <ol class="journey" role="list">
+        <li class="j you"><span class="j-node"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg></span><div><h3>You ask in chat</h3><p>The request is feature-sized and touches UI, so the Delivery Flow rule hands it to the <code>idris</code> skill. Your session becomes the Lead.</p></div><div class="j-who"><span class="who">You</span></div></li>
+        <li class="j rule"><span class="j-node"><svg class="ico" aria-hidden="true"><use href="#i-q"/></svg></span><div><h3>Clarify, from the global rule</h3><p>Before substantial or unclear work, the global rule asks what is genuinely unclear, each question with a recommended answer. It is not a pipeline step: the <code>idris</code> skill does not call it.</p></div><div class="j-who"><span class="who">Global rule</span></div></li>
+        <li class="j"><span class="j-node"><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg></span><div><h3>Setup, if the repo has no flow</h3><p>Detect, check, summary, ask, <code>flowctl init &lt;stage&gt;</code>, base branch, report. You confirm the suggested stage.</p></div><div class="j-who"><span class="who">Lead</span></div></li>
+        <li class="j"><span class="j-node"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></span><div><h3>Research</h3><p>Maps existing patterns, reusable code, similar features and risks into <code>research.md</code>. Read-only.</p></div><div class="j-who"><span class="who">researcher</span></div></li>
+        <li class="j"><span class="j-node"><svg class="ico" aria-hidden="true"><use href="#i-pen"/></svg></span><div><h3>Plan and spec</h3><p>The story, acceptance criteria, structure and file changes go into <code>spec.md</code>. The job is measured and gets its tier.</p></div><div class="j-who"><span class="who">planner</span></div></li>
+        <li class="j you"><span class="j-node"><svg class="ico" aria-hidden="true"><use href="#i-hand"/></svg></span><div><h3>Your approval</h3><p>Nothing is built before you approve the exact spec. The gate checks the approval again at the end.</p></div><div class="j-who"><span class="who">You</span></div></li>
+        <li class="j"><span class="j-node"><svg class="ico" aria-hidden="true"><use href="#i-pen"/></svg></span><div><h3>Designer, for UI jobs</h3><p>Designer looks at real screenshots and decides one look, also for short requests. The decision becomes <code>DESIGN.md</code>.</p></div><div class="j-who"><span class="who">designer</span></div></li>
+        <li class="j"><span class="j-node"><svg class="ico" aria-hidden="true"><use href="#i-cube"/></svg></span><div><h3>Build</h3><p>Engineers work tests first in the job's own worktree. Backend and frontend can build side by side.</p></div><div class="j-who"><span class="who">frontend-engineer</span><span class="who">backend-engineer</span></div></li>
+        <li class="j"><span class="j-node"><svg class="ico" aria-hidden="true"><use href="#i-flask"/></svg></span><div><h3>Tests</h3><p>The verify commands run on the commit and record the <code>test</code> verdict.</p></div><div class="j-who"><span class="who">test-runner</span></div></li>
+        <li class="j"><span class="j-node"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg></span><div><h3>Reviews</h3><p>The checks the tier needs, in one round on one commit. Findings go back to the engineers together, with a limit of 2 send-backs per finding and 4 in total.</p></div><div class="j-who"><span class="who">e2e-verifier</span><span class="who">security-reviewer</span><span class="who">validator</span><span class="who">ui-reviewer</span></div></li>
+        <li class="j"><span class="j-node"><svg class="ico" aria-hidden="true"><use href="#i-gate"/></svg></span><div><h3>The merge gate</h3><p>Every required verdict PASS on HEAD, the verify commands rerun, changed files inside the planned paths, and a secret scan of every added line.</p></div><div class="j-who"><span class="who">jobctl gate</span></div></li>
+        <li class="j you"><span class="j-node"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><div><h3>Merge or pull request</h3><p>It merges where the project allows it, or ends at a PR you merge. Work repos end at a paste-ready draft.</p></div><div class="j-who"><span class="who">Lead and you</span></div></li>
+      </ol>
+    </section>
+
+    <section class="section" id="tiers" aria-labelledby="h-tiers">
+      <div class="sec-head"><p class="eyebrow">Tiers</p><h2 id="h-tiers">Not every job runs the same pipeline</h2><p>The tier comes from the job's size, its files and its paths. All four are drawn at the <code>develop</code> stage, as <code>required_checks()</code> gives them.</p></div>
+      <ul class="legend" aria-label="How to read the diagrams">
+        <li><span class="mk mk-need"><svg class="ico-s" aria-hidden="true"><use href="#i-check"/></svg></span>Needed</li>
+        <li><span class="mk mk-skip"><svg class="ico-s" aria-hidden="true"><use href="#i-minus"/></svg></span>Not needed, with the reason</li>
+        <li><span class="mk mk-rel"><svg class="ico-s" aria-hidden="true"><use href="#i-flag"/></svg></span>Deep audit at release, not in the job</li>
+      </ul>
+      <div class="pipes">
+        <section class="card" aria-labelledby="p-tiny">
+          <div class="pipe-head"><h3 id="p-tiny"><code>tiny</code></h3><p>Small and text only, no UI. Example: fix a typo in the README.</p></div>
+          <ol class="lane" role="list" aria-label="Checks for the tiny tier">
+            <li class="n need"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-cube"/></svg></span><span class="ntext"><span class="nname">Build</span><span class="nword">needed</span></span></li>
+            <li class="n need"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span class="ntext"><span class="nname">Test</span><span class="nword">needed</span></span></li>
+            <li class="n need to-skip"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span class="ntext"><span class="nname">Security</span><span class="nword">needed</span></span></li>
+            <li class="n skip-n to-skip"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg></span><span class="ntext"><span class="nname">Validate</span><span class="nword">not needed</span><span class="nwhy">small job</span></span></li>
+            <li class="n skip-n to-skip"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg></span><span class="ntext"><span class="nname">E2E</span><span class="nword">not needed</span><span class="nwhy">tier tiny</span></span></li>
+            <li class="n skip-n to-skip"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg></span><span class="ntext"><span class="nname">UX</span><span class="nword">not needed</span><span class="nwhy">no UI</span></span></li>
+            <li class="n skip-n"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg></span><span class="ntext"><span class="nname">Deep audit</span><span class="nword">not needed</span><span class="nwhy">not sensitive</span></span></li>
+            <li class="n gate"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-gate"/></svg></span><span class="ntext"><span class="nname">Gate</span><span class="nword">always</span><span class="nwhy">with secret scan</span></span></li>
+          </ol>
+        </section>
+        <section class="card" aria-labelledby="p-ui">
+          <div class="pipe-head"><h3 id="p-ui"><code>ui</code></h3><p>Small, with UI files and UX review on. Example: the dark mode toggle.</p></div>
+          <ol class="lane" role="list" aria-label="Checks for the ui tier">
+            <li class="n need"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-cube"/></svg></span><span class="ntext"><span class="nname">Build</span><span class="nword">needed</span><span class="nwhy">after the designer</span></span></li>
+            <li class="n need"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span class="ntext"><span class="nname">Test</span><span class="nword">needed</span></span></li>
+            <li class="n need to-skip"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span class="ntext"><span class="nname">Security</span><span class="nword">needed</span></span></li>
+            <li class="n skip-n"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg></span><span class="ntext"><span class="nname">Validate</span><span class="nword">not needed</span><span class="nwhy">small job</span></span></li>
+            <li class="n need"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span class="ntext"><span class="nname">E2E</span><span class="nword">needed</span></span></li>
+            <li class="n need to-skip"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span class="ntext"><span class="nname">UX</span><span class="nword">needed</span></span></li>
+            <li class="n skip-n"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg></span><span class="ntext"><span class="nname">Deep audit</span><span class="nword">not needed</span><span class="nwhy">not sensitive</span></span></li>
+            <li class="n gate"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-gate"/></svg></span><span class="ntext"><span class="nname">Gate</span><span class="nword">always</span><span class="nwhy">with secret scan</span></span></li>
+          </ol>
+        </section>
+        <section class="card" aria-labelledby="p-std">
+          <div class="pipe-head"><h3 id="p-std"><code>standard</code></h3><p>Normal size. Example: a new command across several files.</p></div>
+          <ol class="lane" role="list" aria-label="Checks for the standard tier">
+            <li class="n need"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-cube"/></svg></span><span class="ntext"><span class="nname">Build</span><span class="nword">needed</span></span></li>
+            <li class="n need"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span class="ntext"><span class="nname">Test</span><span class="nword">needed</span></span></li>
+            <li class="n need"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span class="ntext"><span class="nname">Security</span><span class="nword">needed</span></span></li>
+            <li class="n need"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span class="ntext"><span class="nname">Validate</span><span class="nword">needed</span></span></li>
+            <li class="n need to-skip"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span class="ntext"><span class="nname">E2E</span><span class="nword">needed</span></span></li>
+            <li class="n skip-n to-skip"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg></span><span class="ntext"><span class="nname">UX</span><span class="nword">not needed</span><span class="nwhy">only with UI files</span></span></li>
+            <li class="n skip-n"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg></span><span class="ntext"><span class="nname">Deep audit</span><span class="nword">not needed</span><span class="nwhy">not sensitive</span></span></li>
+            <li class="n gate"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-gate"/></svg></span><span class="ntext"><span class="nname">Gate</span><span class="nword">always</span><span class="nwhy">with secret scan</span></span></li>
+          </ol>
+        </section>
+        <section class="card" aria-labelledby="p-sens">
+          <div class="pipe-head"><h3 id="p-sens"><code>sensitive</code></h3><p>Sensitive paths such as auth or payments, at any size. Needs your approval on the final commit.</p></div>
+          <ol class="lane" role="list" aria-label="Checks for the sensitive tier">
+            <li class="n need"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-cube"/></svg></span><span class="ntext"><span class="nname">Build</span><span class="nword">needed</span></span></li>
+            <li class="n need"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span class="ntext"><span class="nname">Test</span><span class="nword">needed</span></span></li>
+            <li class="n need"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span class="ntext"><span class="nname">Security</span><span class="nword">needed</span></span></li>
+            <li class="n need"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span class="ntext"><span class="nname">Validate</span><span class="nword">needed</span></span></li>
+            <li class="n need to-skip"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span class="ntext"><span class="nname">E2E</span><span class="nword">needed</span></span></li>
+            <li class="n skip-n"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg></span><span class="ntext"><span class="nname">UX</span><span class="nword">not needed</span><span class="nwhy">only with UI files</span></span></li>
+            <li class="n rel"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg></span><span class="ntext"><span class="nname">Deep audit</span><span class="nword">at release</span><span class="nwhy">once per release</span></span></li>
+            <li class="n gate"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-gate"/></svg></span><span class="ntext"><span class="nname">Gate</span><span class="nword">always</span><span class="nwhy">with secret scan</span></span></li>
+          </ol>
+        </section>
+      </div>
+    </section>
+
+    <section class="section" id="stages" aria-labelledby="h-stages">
+      <div class="sec-head"><p class="eyebrow">Stages</p><h2 id="h-stages">The same job at each stage</h2><p>A project is in one stage, set at setup with <code>flowctl init</code>. Drawn for a <code>standard</code>, normal-size job; work mode for a <code>sensitive</code> one.</p></div>
+      <div class="pipes">
+        <section class="card" aria-labelledby="p-proto">
+          <div class="pipe-head"><h3 id="p-proto"><code>prototype</code></h3><p>Sensitive changes get security review. Every job gets a secret scan.</p></div>
+          <ol class="lane" role="list" aria-label="Checks for the prototype stage">
+            <li class="n need"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-cube"/></svg></span><span class="ntext"><span class="nname">Build</span><span class="nword">needed</span></span></li>
+            <li class="n need to-skip"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span class="ntext"><span class="nname">Test</span><span class="nword">needed</span></span></li>
+            <li class="n skip-n to-skip"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg></span><span class="ntext"><span class="nname">Security</span><span class="nword">not needed</span><span class="nwhy">prototype</span></span></li>
+            <li class="n skip-n"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg></span><span class="ntext"><span class="nname">Validate</span><span class="nword">not needed</span><span class="nwhy">prototype</span></span></li>
+            <li class="n need to-skip"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span class="ntext"><span class="nname">E2E</span><span class="nword">needed</span></span></li>
+            <li class="n skip-n to-skip"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg></span><span class="ntext"><span class="nname">UX</span><span class="nword">not needed</span><span class="nwhy">no UI files</span></span></li>
+            <li class="n skip-n"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg></span><span class="ntext"><span class="nname">Deep audit</span><span class="nword">not needed</span><span class="nwhy">not sensitive</span></span></li>
+            <li class="n gate"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-gate"/></svg></span><span class="ntext"><span class="nname">Gate</span><span class="nword">always</span><span class="nwhy">with secret scan</span></span></li>
+          </ol>
+        </section>
+        <section class="card" aria-labelledby="p-dev">
+          <div class="pipe-head"><h3 id="p-dev"><code>develop</code></h3><p>Day-to-day work with reviews on.</p></div>
+          <ol class="lane" role="list" aria-label="Checks for the develop stage">
+            <li class="n need"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-cube"/></svg></span><span class="ntext"><span class="nname">Build</span><span class="nword">needed</span></span></li>
+            <li class="n need"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span class="ntext"><span class="nname">Test</span><span class="nword">needed</span></span></li>
+            <li class="n need"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span class="ntext"><span class="nname">Security</span><span class="nword">needed</span></span></li>
+            <li class="n need"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span class="ntext"><span class="nname">Validate</span><span class="nword">needed</span></span></li>
+            <li class="n need to-skip"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span class="ntext"><span class="nname">E2E</span><span class="nword">needed</span></span></li>
+            <li class="n skip-n to-skip"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg></span><span class="ntext"><span class="nname">UX</span><span class="nword">not needed</span><span class="nwhy">no UI files</span></span></li>
+            <li class="n skip-n"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg></span><span class="ntext"><span class="nname">Deep audit</span><span class="nword">not needed</span><span class="nwhy">not sensitive</span></span></li>
+            <li class="n gate"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-gate"/></svg></span><span class="ntext"><span class="nname">Gate</span><span class="nword">always</span><span class="nwhy">with secret scan</span></span></li>
+          </ol>
+        </section>
+        <section class="card" aria-labelledby="p-rel">
+          <div class="pipe-head"><h3 id="p-rel"><code>release</code></h3><p>After <code>jobctl ship</code> of main. Jobs run as in develop, plus one deep audit per release.</p></div>
+          <ol class="lane" role="list" aria-label="Checks for the release stage">
+            <li class="n need"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-cube"/></svg></span><span class="ntext"><span class="nname">Build</span><span class="nword">needed</span></span></li>
+            <li class="n need"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span class="ntext"><span class="nname">Test</span><span class="nword">needed</span></span></li>
+            <li class="n need"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span class="ntext"><span class="nname">Security</span><span class="nword">needed</span></span></li>
+            <li class="n need"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span class="ntext"><span class="nname">Validate</span><span class="nword">needed</span></span></li>
+            <li class="n need to-skip"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span class="ntext"><span class="nname">E2E</span><span class="nword">needed</span></span></li>
+            <li class="n skip-n"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg></span><span class="ntext"><span class="nname">UX</span><span class="nword">not needed</span><span class="nwhy">no UI files</span></span></li>
+            <li class="n rel"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg></span><span class="ntext"><span class="nname">Deep audit</span><span class="nword">at release</span><span class="nwhy">jobctl audit-release</span></span></li>
+            <li class="n gate"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-gate"/></svg></span><span class="ntext"><span class="nname">Gate</span><span class="nword">always</span><span class="nwhy">with secret scan</span></span></li>
+          </ol>
+        </section>
+        <section class="card" aria-labelledby="p-work">
+          <div class="pipe-head"><h3 id="p-work"><code>work</code> mode</h3><p>Work repos, here a sensitive job. Ends at a draft you push; Idris never opens or merges the PR.</p></div>
+          <ol class="lane" role="list" aria-label="Checks in work mode, for a sensitive job">
+            <li class="n need"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-cube"/></svg></span><span class="ntext"><span class="nname">Build</span><span class="nword">needed</span></span></li>
+            <li class="n need"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span class="ntext"><span class="nname">Test</span><span class="nword">needed</span></span></li>
+            <li class="n need"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span class="ntext"><span class="nname">Security</span><span class="nword">needed</span></span></li>
+            <li class="n need"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span class="ntext"><span class="nname">Validate</span><span class="nword">needed</span></span></li>
+            <li class="n need to-skip"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span class="ntext"><span class="nname">E2E</span><span class="nword">needed</span></span></li>
+            <li class="n skip-n"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg></span><span class="ntext"><span class="nname">UX</span><span class="nword">not needed</span><span class="nwhy">no UI files</span></span></li>
+            <li class="n need"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span class="ntext"><span class="nname">Deep audit</span><span class="nword">needed, in the job</span><span class="nwhy">security-audit</span></span></li>
+            <li class="n gate"><span class="node"><svg class="ico" aria-hidden="true"><use href="#i-gate"/></svg></span><span class="ntext"><span class="nname">Gate</span><span class="nword">then a draft</span><span class="nwhy">with secret scan</span></span></li>
+          </ol>
+        </section>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <h2>Sources and credits</h2>
+    <p>Facts on these pages come from the Idris changelog, README and docs, the skill and agent files, and the git history.</p>
+    <p>Diagram ideas from <a href="https://github.com/cathrynlavery/diagram-design">github.com/cathrynlavery/diagram-design</a> (MIT, &copy; 2025 Cathryn Lavery). Design ideas only; no files copied.</p>
+    <p>Idris is plain HTML and CSS: no web fonts and no outside loads. Only the agent directory uses a small local script.</p>
+  </div>
+</footer>
+</body>
+</html>
